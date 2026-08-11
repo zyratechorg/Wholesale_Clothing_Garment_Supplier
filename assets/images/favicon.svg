@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="6 10 44 44" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#005B94" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sleek tailored garment silhouette -->
+    <!-- Shoulders and Collar -->
+    <path d="M12 22 L22 14 L30 22 L38 14 L48 22" />
+    <!-- Body sides -->
+    <path d="M17 28 L17 46 L43 46 L43 28" />
+    <!-- Sleeves -->
+    <path d="M12 22 L12 36 L17 36" />
+    <path d="M48 22 L48 36 L43 36" />
+    <!-- Buttons and center line -->
+    <line x1="30" y1="22" x2="30" y2="46" stroke-width="2.2" />
+    <circle cx="30" cy="30" r="1.8" fill="#005B94" />
+    <circle cx="30" cy="38" r="1.8" fill="#005B94" />
+  </g>
+</svg>
