@@ -2138,7 +2138,7 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   .nav-actions .rtl-toggle { display: none; }
   .hamburger { display: inline-flex; }
   .section-head-split { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
-  .footer-grid { grid-template-columns: 1fr; text-align: left; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); text-align: left; }
   .grid-2 { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: 1fr; }
   .quote-card { padding: var(--space-5) var(--space-4); }
@@ -2189,6 +2189,9 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
 }
 
 @media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
   .hero {
     flex-direction: column;
     align-items: stretch;
@@ -3515,5 +3518,18 @@ select.form-control option { background: var(--color-secondary); color: var(--co
   #testimonials-grid > *:nth-child(3) {
     grid-column: span 1 !important;
     max-width: 100% !important;
+  }
+}
+
+/* Custom mobile & tablet adjustments */
+@media (max-width: 368px) {
+  .hero,
+  .page-header {
+    flex-direction: column-reverse !important;
+  }
+  .hero-media,
+  .page-header .hero-media {
+    margin-top: 0 !important;
+    margin-bottom: var(--space-4) !important;
   }
 }
