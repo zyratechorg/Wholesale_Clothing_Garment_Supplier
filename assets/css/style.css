@@ -1380,25 +1380,47 @@ body.has-announcement .page-header {
    on the light one, i.e. invisible. --band-ink flips with the band; --band-accent
    needs a deeper gold once the band goes light, since accent-soft only lightens. */
 .band-dark {
-  background: var(--color-primary);
-  color: var(--color-ink-inverse);
-  --band-ink: var(--color-ink-inverse);
+  background-color: #1C2D3D;
+  color: #FFFFFF;
+  --band-ink: #FFFFFF;
   --band-accent: var(--color-accent-soft);
 }
-[data-theme="dark"] .band-dark { --band-accent: #7A5F39; }
+[data-theme="dark"] .band-dark {
+  background-color: #0F172A;
+  color: #F8FAFC;
+  --band-ink: #F8FAFC;
+  --band-accent: var(--color-accent);
+}
 
-.band-dark h2, .band-dark h3, .band-dark h4 { color: var(--color-ink-inverse); }
-.band-dark .subtext { color: color-mix(in srgb, var(--band-ink) 66%, transparent); }
+.band-dark h2, .band-dark h3, .band-dark h4 { color: var(--band-ink); }
+.band-dark .subtext { color: color-mix(in srgb, var(--band-ink) 78%, transparent); }
 .band-dark .eyebrow { color: var(--band-accent); }
+.band-dark .quote-card {
+  border-color: color-mix(in srgb, var(--band-ink) 18%, transparent);
+  background: color-mix(in srgb, var(--band-ink) 4%, transparent);
+}
+.band-dark .quote-card:hover {
+  border-color: color-mix(in srgb, var(--band-ink) 35%, transparent);
+  background: color-mix(in srgb, var(--band-ink) 8%, transparent);
+}
+.band-dark .quote-card p,
+.band-dark .quote-card .principle-copy {
+  color: color-mix(in srgb, var(--band-ink) 88%, transparent);
+}
+.band-dark .quote-mark {
+  color: var(--band-accent);
+  opacity: 0.85;
+}
 .band-dark .btn-outline {
-  color: var(--color-ink-inverse);
+  color: var(--band-ink);
   border-color: color-mix(in srgb, var(--band-ink) 35%, transparent);
 }
-.band-dark .btn-outline::before { background-color: var(--color-ink-inverse); }
-.band-dark .btn-outline:hover { color: var(--color-primary); border-color: var(--color-ink-inverse); }
+.band-dark .btn-outline::before { background-color: var(--band-ink); }
+.band-dark .btn-outline:hover { color: #1C2D3D; border-color: var(--band-ink); }
+[data-theme="dark"] .band-dark .btn-outline:hover { color: #0F172A; }
 .band-dark .stat-line { border-top-color: color-mix(in srgb, var(--band-ink) 20%, transparent); }
-.band-dark .stat-line strong { color: var(--color-ink-inverse); }
-.band-dark .stat-line span { color: color-mix(in srgb, var(--band-ink) 55%, transparent); }
+.band-dark .stat-line strong { color: var(--band-ink); }
+.band-dark .stat-line span { color: color-mix(in srgb, var(--band-ink) 65%, transparent); }
 
 /* ==========================================================================
    Testimonials
@@ -1508,15 +1530,44 @@ body.has-announcement .page-header {
 }
 .newsletter-inner h2 { text-align: left; color: #fff; }
 .newsletter-inner .subtext { text-align: left; margin-left: 0; color: rgba(255,255,255,0.78); margin-bottom: var(--space-5); }
-.newsletter-form { display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.4); max-width: 520px; }
+.newsletter-form {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+  max-width: 520px;
+  transition: border-color 0.3s var(--ease-out);
+}
+.newsletter-form:focus-within {
+  border-bottom-color: #ffffff;
+  box-shadow: 0 1px 0 0 #ffffff;
+}
 .newsletter-form .form-control {
   flex: 1;
-  border: 0;
-  color: #fff;
-  padding: var(--space-2) 0;
-  background: transparent;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  padding: 12px 16px 12px 0;
+  background: transparent !important;
 }
-.newsletter-form .form-control::placeholder { color: rgba(255,255,255,0.55); }
+.newsletter-form .form-control:focus,
+.newsletter-form .form-control:focus-visible,
+.newsletter-form .form-control:active {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.newsletter-form .form-control:-webkit-autofill,
+.newsletter-form .form-control:-webkit-autofill:hover,
+.newsletter-form .form-control:-webkit-autofill:focus,
+.newsletter-form .form-control:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  transition: background-color 99999s ease-in-out 0s !important;
+}
+.newsletter-form .form-control::placeholder { color: rgba(255,255,255,0.65); }
 .newsletter-form .btn { flex-shrink: 0; padding: 1em 1.8em; }
 .newsletter-note {
   margin-top: var(--space-3);
@@ -1565,7 +1616,15 @@ body.has-announcement .page-header {
   border-radius: 0;
 }
 .form-control::placeholder { color: var(--color-text-muted); opacity: 0.7; }
-.form-control:focus { border-color: var(--color-accent); }
+.form-control:focus, .form-control:focus-visible { outline: none; box-shadow: none; border-color: var(--color-accent); }
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus,
+.form-control:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--color-text) !important;
+  -webkit-box-shadow: 0 0 0px 1000px var(--color-secondary) inset !important;
+  transition: background-color 99999s ease-in-out 0s !important;
+}
 .form-control.error { border-color: var(--color-error); }
 .form-control.success { border-color: var(--color-success); }
 textarea.form-control { min-height: 140px; resize: vertical; }
@@ -1774,6 +1833,10 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   margin-bottom: var(--space-10);
 }
 .footer-col h4 {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  margin-top: 0;
   margin-bottom: var(--space-4);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -1782,8 +1845,13 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   text-transform: uppercase;
   color: var(--color-primary);
 }
-/* Spacing only — the size comes from .logo so the footer mark matches the header. */
-.footer-col .logo { display: inline-flex; margin-bottom: var(--space-3); }
+/* Spacing and flex alignment so footer brand mark and column headings align horizontally on the exact same row. */
+.footer-col .logo {
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
 .footer-links li { margin-bottom: var(--space-2); }
 .footer-links a, .footer-links button {
   color: var(--color-text-muted);
@@ -1832,6 +1900,15 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
 .footer-bottom nav { display: flex; gap: var(--space-3); flex-wrap: wrap; }
 .footer-bottom a:hover { color: var(--color-accent); }
 .footer-pay { display: flex; gap: var(--space-1); align-items: center; opacity: 0.6; font-size: 1.35rem; }
+.footer-pay svg, .footer-pay .apple-icon {
+  width: 1.15em;
+  height: 1.15em;
+  fill: currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
 
 /* ==========================================================================
    Page components
@@ -2523,6 +2600,16 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
 }
 .rail-head h2 { text-align: left; margin-bottom: 0; }
 .rail-head .subtext { text-align: left; margin: var(--space-2) 0 0; max-width: 46ch; }
+.rail-head.centered {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+.rail-head.centered h2 { text-align: center; }
+.rail-head.centered .subtext { text-align: center; margin-left: auto; margin-right: auto; }
+.rail-head.centered .eyebrow { text-align: center; display: inline-block; margin-left: auto; margin-right: auto; }
+.rail-head.centered .rail-nav { margin-top: var(--space-2); }
 .rail-nav { display: flex; gap: var(--space-1); flex-shrink: 0; }
 .rail-btn {
   width: 48px;
