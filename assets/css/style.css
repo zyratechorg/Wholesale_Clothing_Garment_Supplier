@@ -2105,7 +2105,7 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   overflow: visible;
   letter-spacing: 0.08em;
 }
-.band-dark .link-arrow { color: var(--color-ink-inverse); }
+.band-dark .link-arrow { color: var(--band-ink); }
 .band-dark .link-arrow:hover { color: var(--band-accent); }
 
 /* ==========================================================================
@@ -2748,7 +2748,7 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--color-ink-inverse);
+  color: var(--band-ink, var(--color-text));
   font-variant-numeric: tabular-nums;
 }
 .promo-countdown span {
