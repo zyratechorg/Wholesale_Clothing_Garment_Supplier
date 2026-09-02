@@ -103,7 +103,17 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
   const clock = document.querySelector('[data-countdown]');
   if (clock) {
-    const target = new Date(clock.getAttribute('data-countdown')).getTime();
+    let targetAttr = clock.getAttribute('data-countdown');
+    let target = new Date(targetAttr).getTime();
+
+    // If date is invalid or in the past, dynamically set target to upcoming Sunday 23:59:59
+    if (isNaN(target) || target <= Date.now()) {
+      const now = new Date();
+      const daysUntilSunday = (7 - now.getDay()) % 7 || 7;
+      const nextSunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilSunday, 23, 59, 59);
+      target = nextSunday.getTime();
+    }
+
     const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
     const parts = {
       days: clock.querySelector('[data-unit="days"]'),
@@ -116,9 +126,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const tick = () => {
       let diff = target - Date.now();
       if (diff <= 0) {
-        Object.values(parts).forEach(el => { if (el) el.textContent = '00'; });
-        clearInterval(timer);
-        return;
+        target += 7 * 24 * 60 * 60 * 1000;
+        diff = target - Date.now();
       }
       diff = Math.floor(diff / 1000);
       if (parts.days) parts.days.textContent = pad(Math.floor(diff / 86400));
